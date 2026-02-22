@@ -1,0 +1,24 @@
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build
+bin/
+obj/
+
+## Rider / VSCode
+.idea/
+.vscode/
+
+## Logs
+*.log
+
+## EF migrations snapshot temporales
+*.dbcache
+
+## Otros
+DesignTimeBuild/
+FileContentIndex/
