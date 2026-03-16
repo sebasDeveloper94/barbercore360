@@ -1,4 +1,20 @@
+using Barberia.Application.Features.Citas.CrearCita;
+using Barberia.Domain.Interfaces;
+using Barberia.Domain.Services;
+using Barberia.Infrastructure.Persistence;
+using Barberia.Infrastructure.Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<BarberiaDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<ICitaRepository, CitaRepository>();
+builder.Services.AddScoped<IServicioRepository, ServicioRepository>();
+builder.Services.AddScoped<AgendaDomainService>();
+builder.Services.AddScoped<CrearCitaService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

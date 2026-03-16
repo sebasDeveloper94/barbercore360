@@ -14,20 +14,13 @@ namespace Barberia.Domain.Services
             _citaRepository = citaRepository;
         }
 
-        public async Task ValidarDisponibilidadBarbero(
-            Guid usuarioId,
-            DateTime inicio,
-            DateTime fin)
+        public async Task<bool> ValidarDisponibilidadBarbero(Guid usuarioId,
+                                                            DateTime inicio,
+                                                            DateTime fin)
         {
-            var existeConflicto =
-                await _citaRepository.ExisteConflictoHorario(
-                    usuarioId,
-                    inicio,
-                    fin);
+            var existeConflicto = await _citaRepository.ExisteConflictoHorario(usuarioId, inicio, fin);
 
-            if (existeConflicto)
-                throw new InvalidOperationException(
-                    "El barbero ya tiene una cita en ese horario");
+            return !existeConflicto;
         }
     }
 }

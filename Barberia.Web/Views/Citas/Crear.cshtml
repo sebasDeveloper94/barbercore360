@@ -1,0 +1,30 @@
+﻿@model Barberia.Application.Features.Citas.CrearCita.CrearCitaRequest
+
+<h2>Crear Cita</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div style="color:red">@ViewBag.Error</div>
+}
+
+<form method="post">
+    <label>ClienteId</label>
+    <input asp-for="ClienteId" />
+
+    <label>ServicioId</label>
+    <input asp-for="ServicioId" />
+
+    <label>UsuarioId</label>
+    <input asp-for="UsuarioId" />
+
+    <label>Fecha Hora Inicio</label>
+    <input asp-for="FechaHoraInicio" type="datetime-local" />
+
+    <label>Canal Origen</label>
+    <input asp-for="CanalOrigen" />
+
+    <label>Observaciones</label>
+    <input asp-for="Observaciones" />
+
+    <button type="submit">Crear</button>
+</form>

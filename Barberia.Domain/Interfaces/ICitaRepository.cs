@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Barberia.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -10,5 +11,9 @@ namespace Barberia.Domain.Interfaces
             Guid usuarioId,
             DateTime inicio,
             DateTime fin);
+
+        Task Agregar(Cita cita);
+
+
     }
 }

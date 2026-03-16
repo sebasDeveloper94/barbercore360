@@ -29,20 +29,19 @@ namespace Barberia.Domain.Entities
             Guid servicioId,
             Guid usuarioId,
             DateTime fechaHoraInicio,
-            int duracionServicioMinutos,
-            CanalOrigenCita canalOrigen)
+            DateTime fechaHoraFin,
+            CanalOrigenCita canalOrigen,
+            string? observaciones)
         {
-            if (duracionServicioMinutos <= 0)
-                throw new ArgumentException("Duración inválida");
-
             Id = Guid.NewGuid();
             ClienteId = clienteId;
             ServicioId = servicioId;
             UsuarioId = usuarioId;
             FechaHoraInicio = fechaHoraInicio;
-            FechaHoraFin = fechaHoraInicio.AddMinutes(duracionServicioMinutos);
+            FechaHoraFin = fechaHoraFin;
             Estado = EstadoCita.Agendada;
             CanalOrigen = canalOrigen;
+            Observaciones = observaciones;
         }
 
         public void Cancelar(string? motivo)
