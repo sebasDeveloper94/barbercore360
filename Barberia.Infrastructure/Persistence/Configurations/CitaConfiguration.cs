@@ -48,6 +48,21 @@ namespace Barberia.Infrastructure.Persistence.Configurations
                 .WithMany()
                 .HasForeignKey(x => x.ServicioId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.Cliente)
+                                        .WithMany()
+                                        .HasForeignKey(x => x.ClienteId)
+                                        .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.Servicio)
+                .WithMany()
+                .HasForeignKey(x => x.ServicioId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.Usuario)
+                .WithMany()
+                .HasForeignKey(x => x.UsuarioId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

@@ -7,17 +7,18 @@ namespace Barberia.Domain.Entities
         public Guid Id { get; private set; }
 
         public Guid ClienteId { get; private set; }
+        public Cliente Cliente { get; private set; }
 
         public Guid ServicioId { get; private set; }
+        public Servicio Servicio { get; private set; }
 
         public Guid UsuarioId { get; private set; }
+        public Usuario Usuario { get; private set; }
 
         public DateTime FechaHoraInicio { get; private set; }
-
         public DateTime FechaHoraFin { get; private set; }
 
         public EstadoCita Estado { get; private set; }
-
         public CanalOrigenCita CanalOrigen { get; private set; }
 
         public string? Observaciones { get; private set; }
@@ -52,6 +53,7 @@ namespace Barberia.Domain.Entities
             Estado = EstadoCita.Cancelada;
             Observaciones = motivo;
         }
+
 
         public void Finalizar()
         {
